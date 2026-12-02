@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T10:40:56Z",
+  "checkedAt": "2026-12-02T11:07:57Z",
   "projects": {
     "screenconnect-cleanup": {
       "tag": "v1.8.13-beta.3",
@@ -90,6 +90,26 @@
           "size": 110
         }
       ]
+    },
+    "usb-backup": {
+      "tag": "v2026-12-01.1",
+      "name": "USB Backup v2026-12-01.1",
+      "url": "https://github.com/RubinITCompTelecom/usb-backup/releases/tag/v2026-12-01.1",
+      "published": "2026-12-02T11:07:04Z",
+      "prerelease": false,
+      "body_html": "<p>First public release.</p>\n<p><strong>To install:</strong> download <code>USB-Backup-Setup-v2026-12-01.1.zip</code> below, unzip it, open the <strong>USB Backup Setup</strong> folder and double-click <strong>Start Here - התחל כאן.cmd</strong>. The <a href=\"https://github.com/RubinITCompTelecom/usb-backup#readme\">README</a> has the details and screenshots.</p>\n<p>SHA-256 of the zip:</p>\n<div class=\"snippet-clipboard-content notranslate position-relative overflow-auto\" data-snippet-clipboard-copy-content=\"fb3756e6a59f516a33e084e45d6da2d56a504abe7f1a1b6c4b79dac2594f1955  USB-Backup-Setup-v2026-12-01.1.zip\"><pre class=\"notranslate\"><code>fb3756e6a59f516a33e084e45d6da2d56a504abe7f1a1b6c4b79dac2594f1955  USB-Backup-Setup-v2026-12-01.1.zip\n</code></pre></div>\n<p>Check it in PowerShell with <code>Get-FileHash .\\USB-Backup-Setup-v2026-12-01.1.zip</code>.</p>",
+      "assets": [
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/RubinITCompTelecom/usb-backup/releases/download/v2026-12-01.1/SHA256SUMS.txt",
+          "size": 102
+        },
+        {
+          "name": "USB-Backup-Setup-v2026-12-01.1.zip",
+          "url": "https://github.com/RubinITCompTelecom/usb-backup/releases/download/v2026-12-01.1/USB-Backup-Setup-v2026-12-01.1.zip",
+          "size": 38481
+        }
+      ]
     }
   },
   "prereleases": {
@@ -125,6 +145,7 @@
       ]
     },
     "remote-diagnostics": null,
-    "student-times": null
+    "student-times": null,
+    "usb-backup": null
   }
 }
