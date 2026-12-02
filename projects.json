@@ -12,16 +12,16 @@
     "releases": "RubinITCompTelecom/screenconnect-cleanup"
   },
   {
-    "name": "remote-access-tool-blocker",
-    "title": "Remote-Access Tool Blocker",
-    "blurb": "Blocks AnyDesk, TeamViewer, ScreenConnect, RustDesk and about fifty other remote-access tools that tech-support scammers abuse, using Windows App Control signer rules, with an optional ESET web-filter list.",
+    "name": "usb-backup",
+    "title": "USB Backup",
+    "blurb": "Copies one folder to a USB drive by itself whenever the drive is plugged in, plus three times a day. Only reads your files, keeps one older version of each changed file, works in English and Hebrew, no internet needed.",
     "tags": [
       "Windows",
-      "Security"
+      "Backup"
     ],
-    "icon": "shield",
-    "repo": "https://github.com/RubinITCompTelecom/remote-access-tool-blocker",
-    "releases": "RubinITCompTelecom/remote-access-tool-blocker"
+    "icon": "usb",
+    "repo": "https://github.com/RubinITCompTelecom/usb-backup",
+    "releases": "RubinITCompTelecom/usb-backup"
   },
   {
     "name": "remote-diagnostics",
@@ -48,15 +48,15 @@
     "releases": "RubinITCompTelecom/student-times"
   },
   {
-    "name": "usb-backup",
-    "title": "USB Backup",
-    "blurb": "Copies one folder to a USB drive by itself whenever the drive is plugged in, plus three times a day. Only reads your files, keeps one older version of each changed file, works in English and Hebrew, no internet needed.",
+    "name": "remote-access-tool-blocker",
+    "title": "Remote-Access Tool Blocker",
+    "blurb": "Blocks AnyDesk, TeamViewer, ScreenConnect, RustDesk and about fifty other remote-access tools that tech-support scammers abuse, using Windows App Control signer rules, with an optional ESET web-filter list.",
     "tags": [
       "Windows",
-      "Backup"
+      "Security"
     ],
-    "icon": "usb",
-    "repo": "https://github.com/RubinITCompTelecom/usb-backup",
-    "releases": "RubinITCompTelecom/usb-backup"
+    "icon": "shield",
+    "repo": "https://github.com/RubinITCompTelecom/remote-access-tool-blocker",
+    "releases": "RubinITCompTelecom/remote-access-tool-blocker"
   }
 ]
