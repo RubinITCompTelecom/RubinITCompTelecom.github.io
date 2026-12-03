@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T11:29:14Z",
+  "checkedAt": "2026-12-03T14:21:45Z",
   "projects": {
     "screenconnect-cleanup": {
       "tag": "v1.8.13-beta.3",
@@ -92,22 +92,22 @@
       ]
     },
     "usb-backup": {
-      "tag": "v2026-12-01.1",
-      "name": "USB Backup v2026-12-01.1",
-      "url": "https://github.com/RubinITCompTelecom/usb-backup/releases/tag/v2026-12-01.1",
-      "published": "2026-12-02T11:07:04Z",
+      "tag": "v2026-12-03.1",
+      "name": "USB Backup v2026-12-03.1",
+      "url": "https://github.com/RubinITCompTelecom/usb-backup/releases/tag/v2026-12-03.1",
+      "published": "2026-12-03T13:12:28Z",
       "prerelease": false,
-      "body_html": "<p>First public release.</p>\n<p><strong>To install:</strong> download <code>USB-Backup-Setup-v2026-12-01.1.zip</code> below, unzip it, open the <strong>USB Backup Setup</strong> folder and double-click <strong>Start Here - התחל כאן.cmd</strong>. The <a href=\"https://github.com/RubinITCompTelecom/usb-backup#readme\">README</a> has the details and screenshots.</p>\n<p>SHA-256 of the zip:</p>\n<div class=\"snippet-clipboard-content notranslate position-relative overflow-auto\" data-snippet-clipboard-copy-content=\"fb3756e6a59f516a33e084e45d6da2d56a504abe7f1a1b6c4b79dac2594f1955  USB-Backup-Setup-v2026-12-01.1.zip\"><pre class=\"notranslate\"><code>fb3756e6a59f516a33e084e45d6da2d56a504abe7f1a1b6c4b79dac2594f1955  USB-Backup-Setup-v2026-12-01.1.zip\n</code></pre></div>\n<p>Check it in PowerShell with <code>Get-FileHash .\\USB-Backup-Setup-v2026-12-01.1.zip</code>.</p>",
+      "body_html": "<p>The copy engine can now report each file's progress while it copies (a new optional <code>-OnFileProgress</code> setting for people who use the engine on its own). An installed USB Backup works exactly as before. Five new safety checks cover the new setting.</p>\n<p>To install: download USB-Backup-Setup-v2026-12-03.1.zip below, unzip it, open the USB Backup Setup folder and double-click Start Here - התחל כאן.cmd. The README has the details and screenshots.</p>\n<p>SHA-256 of the zip:</p>\n<p>d1a3f8ac79cb80e5797280ae650ec86950fadfb5cbd876e902c4c1ccd1b49fa9  USB-Backup-Setup-v2026-12-03.1.zip</p>\n<p>Check it in PowerShell with <code>Get-FileHash .\\USB-Backup-Setup-v2026-12-03.1.zip</code>.</p>",
       "assets": [
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/RubinITCompTelecom/usb-backup/releases/download/v2026-12-01.1/SHA256SUMS.txt",
+          "url": "https://github.com/RubinITCompTelecom/usb-backup/releases/download/v2026-12-03.1/SHA256SUMS.txt",
           "size": 102
         },
         {
-          "name": "USB-Backup-Setup-v2026-12-01.1.zip",
-          "url": "https://github.com/RubinITCompTelecom/usb-backup/releases/download/v2026-12-01.1/USB-Backup-Setup-v2026-12-01.1.zip",
-          "size": 38481
+          "name": "USB-Backup-Setup-v2026-12-03.1.zip",
+          "url": "https://github.com/RubinITCompTelecom/usb-backup/releases/download/v2026-12-03.1/USB-Backup-Setup-v2026-12-03.1.zip",
+          "size": 38697
         }
       ]
     }
