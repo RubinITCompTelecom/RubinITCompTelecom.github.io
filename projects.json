@@ -1,15 +1,15 @@
 [
   {
     "name": "screenconnect-cleanup",
-    "title": "ScreenConnect Cleanup",
+    "title": "SC-VirusCleaner",
     "blurb": "Windows technician tool that finds every ScreenConnect instance, shows its relay host, and removes the ones you choose (quarantined, never deleted).",
     "tags": [
       "Windows",
       "Security"
     ],
     "icon": "broom",
-    "repo": "https://github.com/RubinITCompTelecom/screenconnect-cleanup",
-    "releases": "RubinITCompTelecom/screenconnect-cleanup"
+    "repo": "https://github.com/RubinITCompTelecom/SC-VirusCleaner",
+    "releases": "RubinITCompTelecom/SC-VirusCleaner"
   },
   {
     "name": "usb-backup",
