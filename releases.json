@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2026-12-08T09:18:09Z",
+  "checkedAt": "2026-12-08T10:02:59Z",
   "projects": {
     "screenconnect-cleanup": {
       "tag": "v1.8.13-beta.5",
       "name": "v1.8.13-beta.5 - Latest Beta - MicroBin upload only when ScreenConnect is found",
-      "url": "https://github.com/RubinITCompTelecom/screenconnect-cleanup/releases/tag/v1.8.13-beta.5",
+      "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/tag/v1.8.13-beta.5",
       "published": "2026-12-07T09:54:04Z",
       "prerelease": false,
       "body_html": "<p>Latest beta. Replaces 1.8.13-beta.3 as the download used by the installer command.</p>\n<p>Hosted Windows CI (Windows Server 2022 and 2025) passed.</p>\n<p><strong>Changes</strong></p>\n<ul>\n<li>Report sharing: <code>Submit-ConnectWiseReport.ps1</code> now uploads to MicroBin only when at least one ScreenConnect instance is found. When no ScreenConnect instance is found, the local <code>connectwise-report.zip</code> is still built, MicroBin is not contacted (<code>MICROBIN UPLOAD: skipped; no ScreenConnect instance was found</code>), and <code>report.html</code> is left unannotated. Also handles PowerShell 5.1 empty-object <code>{}</code> JSON serialization for empty arrays.</li>\n<li>GUI (from 1.8.13-beta.4): red \"THIS COMPUTER IS NOT CONNECTED TO POWER\" banner when running on battery, pinned Start button, dialogs sized to fit the screen, and muted informational summary text when MicroBin upload is skipped because no ScreenConnect instance was found.</li>\n</ul>\n<p><strong>SHA-256</strong> of <code>screenconnect-cleanup-v1.8.13-beta.5.zip</code>: <code>79567ec644487155c73c7e3400e5b1bdd0113b0257498cae5156f94ae300b9a7</code></p>",
       "assets": [
         {
           "name": "screenconnect-cleanup-v1.8.13-beta.5.zip",
-          "url": "https://github.com/RubinITCompTelecom/screenconnect-cleanup/releases/download/v1.8.13-beta.5/screenconnect-cleanup-v1.8.13-beta.5.zip",
+          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.13-beta.5/screenconnect-cleanup-v1.8.13-beta.5.zip",
           "size": 663320
         },
         {
           "name": "screenconnect-cleanup-v1.8.13-beta.5.zip.sha256",
-          "url": "https://github.com/RubinITCompTelecom/screenconnect-cleanup/releases/download/v1.8.13-beta.5/screenconnect-cleanup-v1.8.13-beta.5.zip.sha256",
+          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.13-beta.5/screenconnect-cleanup-v1.8.13-beta.5.zip.sha256",
           "size": 107
         }
       ]
