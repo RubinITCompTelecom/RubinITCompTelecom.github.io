@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T08:04:53Z",
+  "checkedAt": "2026-12-13T09:53:06Z",
   "projects": {
     "screenconnect-cleanup": {
       "tag": "v1.8.13-beta.7",
@@ -62,21 +62,21 @@
       ]
     },
     "remote-access-tool-blocker": {
-      "tag": "v2026.12.10.4",
-      "name": "v2026.12.10.4 - LOLRMM rules update; shorter README",
-      "url": "https://github.com/RubinITCompTelecom/remote-access-tool-blocker/releases/tag/v2026.12.10.4",
-      "published": "2026-12-10T11:10:44Z",
+      "tag": "v2026.12.10.5",
+      "name": "v2026.12.10.5 - Old, revoked and unsigned ScreenConnect copies blocked",
+      "url": "https://github.com/RubinITCompTelecom/remote-access-tool-blocker/releases/tag/v2026.12.10.5",
+      "published": "2026-12-13T09:19:56Z",
       "prerelease": false,
-      "body_html": "<p><strong>Download <code>remote-tools-block-windows-2026.12.10.4.zip</code></strong>, extract it, double-click <code>START-HERE.bat</code>.</p>\n<h3>What's new</h3>\n<ul>\n<li><strong>Block rules rebuilt from the current LOLRMM catalogue</strong> (SHA256 <code>499E6152...</code>). Two of the 140 rules changed: the publisher rules for UltraViewer and Xeox now pin Sectigo's intermediate certificate instead of its root. Both tools are still blocked. LOLRMM's new tools (Ping32, RdViewer, StifleR, VS Code Remote Tunnels) get no rules: Ping32 has no published certificate, and the other three are not on the vendor list.</li>\n<li><strong>Shorter README.</strong> It now covers using the tool only. Material for maintainers moved to <code>docs/maintaining.md</code>.</li>\n<li><strong>The weekly LOLRMM check now finishes on its own.</strong> When the block rules change, it runs CI, merges, and publishes a release. New vendors still need a person to add them.</li>\n</ul>\n<h3>Checks</h3>\n<ul>\n<li>CI passed on the merged code.</li>\n<li>Every file in the ZIP matches the tagged source byte for byte.</li>\n</ul>\n<h3>Not yet checked</h3>\n<ul>\n<li>The rebuilt policy in Test mode on a PC. <strong>Use Test mode first.</strong></li>\n</ul>",
+      "body_html": "<p><strong>Old, revoked and unsigned ScreenConnect copies are blocked too.</strong></p>\n<ul>\n<li><strong>Expired or revoked certificates.</strong> Microsoft's AllowAll template, which the policy is built on, has <code>Enabled:Revoked Expired As Unsigned</code> switched on. With it, Windows treats a file signed with an expired or revoked certificate as unsigned, so the deny rule never matched it and the file ran. Old ScreenConnect builds signed with ConnectWise's revoked certificate are a common scam tool. Every policy now has that setting removed. The policy has no allow rules, so this can only block more of the listed vendors' files.</li>\n<li><strong>Unsigned, altered or renamed ScreenConnect.</strong> ScreenConnect is also blocked by the name stored inside the file (<code>OriginalFileName</code>), so renaming it on disk does not help, and an unsigned or altered copy is still caught. This covers the 3 client programs and the 5 .NET files the client service loads, and it is on in all 32 variants.</li>\n<li>The other 140 rules are unchanged (same LOLRMM catalogue). A new CI test checks every policy for both changes.</li>\n</ul>\n<p><strong>Not yet tested on a real PC</strong> against a revoked-certificate build or an unsigned renamed copy. Install <strong>Test mode</strong> first and look for event 3076 in Event Viewer (Microsoft &gt; Windows &gt; CodeIntegrity &gt; Operational), then <strong>Block</strong> and look for 3077.</p>\n<p>Download <code>remote-tools-block-windows-2026.12.10.5.zip</code>, check it against the <code>.sha256</code> file, extract it and run <code>START-HERE.bat</code>.</p>",
       "assets": [
         {
-          "name": "remote-tools-block-windows-2026.12.10.4.zip",
-          "url": "https://github.com/RubinITCompTelecom/remote-access-tool-blocker/releases/download/v2026.12.10.4/remote-tools-block-windows-2026.12.10.4.zip",
-          "size": 558391
+          "name": "remote-tools-block-windows-2026.12.10.5.zip",
+          "url": "https://github.com/RubinITCompTelecom/remote-access-tool-blocker/releases/download/v2026.12.10.5/remote-tools-block-windows-2026.12.10.5.zip",
+          "size": 570336
         },
         {
-          "name": "remote-tools-block-windows-2026.12.10.4.zip.sha256",
-          "url": "https://github.com/RubinITCompTelecom/remote-access-tool-blocker/releases/download/v2026.12.10.4/remote-tools-block-windows-2026.12.10.4.zip.sha256",
+          "name": "remote-tools-block-windows-2026.12.10.5.zip.sha256",
+          "url": "https://github.com/RubinITCompTelecom/remote-access-tool-blocker/releases/download/v2026.12.10.5/remote-tools-block-windows-2026.12.10.5.zip.sha256",
           "size": 110
         }
       ]
