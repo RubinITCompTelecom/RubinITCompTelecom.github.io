@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2026-12-13T09:53:06Z",
+  "checkedAt": "2026-12-13T11:29:29Z",
   "projects": {
     "screenconnect-cleanup": {
-      "tag": "v1.8.13-beta.7",
-      "name": "v1.8.13-beta.7 - Latest Beta - installer file tick boxes, one-click Remove, Remote Access Tool Blocker",
-      "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/tag/v1.8.13-beta.7",
-      "published": "2026-12-08T12:41:14Z",
+      "tag": "v1.8.13-beta.8",
+      "name": "v1.8.13-beta.8 - Latest Beta - renamed copies and SCKit / RelayTrap campaign detected",
+      "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/tag/v1.8.13-beta.8",
+      "published": "2026-12-13T10:57:11Z",
       "prerelease": false,
-      "body_html": "<p>Latest beta. Replaces 1.8.13-beta.6 as the download used by the installer command.</p>\n<p><strong>Changes</strong></p>\n<ul>\n<li><strong>Confirm removal:</strong> ScreenConnect installer files found in user folders (Downloads, Desktop, Documents, Temp) show as tick boxes, all ticked. Ticked files are moved to quarantine. Untick a file to leave it where it is. The report marks a file you left as LEFT IN PLACE.</li>\n<li><strong>One click:</strong> the removal confirmation no longer asks you to type REMOVE. Click the red <strong>Remove</strong> button. <strong>Do not remove</strong>, or closing the box, removes nothing. The persistence-cleanup confirmation still asks for the typed word.</li>\n<li><strong>Console:</strong> <code>Invoke-ReviewAndRemove.ps1</code> numbers the installer files, and its one confirmation also accepts <code>y skip 2,3</code> to leave files 2 and 3 in place.</li>\n<li><strong>Header:</strong> a \"Keep remote-access tools off this PC\" panel links to the companion project <a href=\"https://github.com/pupontech/remote-access-tool-blocker\">Remote Access Tool Blocker</a>. After the cleanup it stops ScreenConnect, AnyDesk, TeamViewer and about 50 other remote-access tools from running.</li>\n<li><strong>README:</strong> the beta paragraph at the top is removed.</li>\n</ul>\n<p>Tested by the owner on this build. All local script, contract and GUI suites pass, and hosted Windows CI passed on windows-2022 and windows-2025.</p>\n<p><strong>SHA-256</strong> of <code>SC-VirusCleaner-v1.8.13-beta.7.zip</code>: <code>419c9deb1632586da5d8da452f398114aca65c8833f36cbe7eea149d04de16dd</code></p>",
+      "body_html": "<p>Latest beta. Replaces 1.8.13-beta.7 as the download used by the installer command.</p>\n<p><strong>Changes</strong></p>\n<ul>\n<li><strong>Renamed ScreenConnect copies are found.</strong> A copy whose service, folder and files do not say ScreenConnect (for example <code>Windows Update Agent (de362a425905bcc4)</code>) is found by the launch string it has to be started with, and marked RENAMED COPY. Automatic removal skips it; the report says how to remove it by hand.</li>\n<li><strong>Known campaign check: SCKit / RelayTrap (November 2026).</strong> Each instance is checked for published rogue client IDs, <code>c=Exploited&lt;N&gt;</code> tags and attacker relays, and gets \"check this\" notes for bare-IP or dynamic-DNS relays, Windows-like service names, and the customer's own client stopped beside a running one. The whole PC is checked for more than one client and for the kit's leftovers: the <code>TrapWatch</code> task, the <code>RelayTrapLiteAlert</code> Run value, <code>C:\\ProgramData\\RelayTrap</code>, <code>sckit-*</code> files, payload file names, <code>RelayTrap.exe</code>, port forwarding, hosts file, DNS cache and live connections.</li>\n<li><strong>Event-log history.</strong> The kit can delete its own traces, so service installs (7045), task registrations, ScreenConnect MSI installs and PowerShell logging are checked too. Anything that could not be read is listed as \"not checked\", never as clean.</li>\n<li><strong>Report and window.</strong> A new \"Known ScreenConnect campaign\" section in <code>report.html</code>, warning boxes on the instance cards, and one red line in the window with the number of matches.</li>\n<li><strong>README:</strong> never connect to a suspect PC through ScreenConnect; keep technician clients on 26.6.5 or later.</li>\n<li><strong>GUI:</strong> faster start, plainer finish banner, tick boxes and faint text readable in dark mode.</li>\n</ul>\n<p>Detection only reads; what removal does is unchanged. Tested on a real PC with harmless look-alikes of every leftover, as administrator and not, and in the window.</p>\n<p>Full list in <a href=\"https://github.com/pupontech/SC-VirusCleaner/blob/main/CHANGELOG.md\">CHANGELOG.md</a>.</p>",
       "assets": [
         {
-          "name": "SC-VirusCleaner-v1.8.13-beta.7.zip",
-          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.13-beta.7/SC-VirusCleaner-v1.8.13-beta.7.zip",
-          "size": 687907
+          "name": "SC-VirusCleaner-v1.8.13-beta.8.zip",
+          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.13-beta.8/SC-VirusCleaner-v1.8.13-beta.8.zip",
+          "size": 703286
         },
         {
-          "name": "SC-VirusCleaner-v1.8.13-beta.7.zip.sha256",
-          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.13-beta.7/SC-VirusCleaner-v1.8.13-beta.7.zip.sha256",
+          "name": "SC-VirusCleaner-v1.8.13-beta.8.zip.sha256",
+          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.13-beta.8/SC-VirusCleaner-v1.8.13-beta.8.zip.sha256",
           "size": 101
         }
       ]
