@@ -210,8 +210,30 @@
         try { n.setAttribute("href", new URL(v, blobBase).href); } catch (e) { n.removeAttribute("href"); }
       }
     });
+    foldTechnicians(root, doc);
     sanitize(root);
     return root.innerHTML;
+  }
+
+  // Every README has a plain part on top and a "For technicians" part below a line. On the site the
+  // technician part is folded behind "More details", so a reader sees only the steps unless they ask.
+  function foldTechnicians(root, doc) {
+    var h = Array.prototype.filter.call(root.querySelectorAll("h2"), function (n) {
+      return /^\s*for technicians\s*$/i.test(n.textContent);
+    })[0];
+    if (!h) return;
+    var top = h;
+    while (top.parentNode && top.parentNode !== root) top = top.parentNode;
+    if (top.parentNode !== root) return;
+    var prev = top.previousElementSibling;
+    if (prev && prev.tagName === "HR") prev.remove();
+    var box = doc.createElement("details");
+    box.className = "readme-more";
+    var sum = doc.createElement("summary");
+    sum.textContent = "More details (for technicians)";
+    box.appendChild(sum);
+    root.insertBefore(box, top);
+    while (box.nextSibling) box.appendChild(box.nextSibling);
   }
 
   // A project that is not in readmes.json yet (new square, the hourly job has not run): ask GitHub.
@@ -329,7 +351,7 @@
     // Screenshots and instructions
     var body = "";
     if (entry) { try { body = readmeHtml(entry); } catch (e) { body = ""; } }
-    out += '<section class="pj-box" aria-labelledby="pj-readme"><h2 id="pj-readme">Screenshots and instructions</h2>' +
+    out += '<section class="pj-box" aria-labelledby="pj-readme"><h2 id="pj-readme">How to use it</h2>' +
       '<div class="readme">' + (body || (entry === undefined && repoOf(p.repo) ? '<p class="rel-meta">Loading…</p>'
         : '<p>See the README on GitHub.</p>')) + "</div></section>";
 
@@ -341,10 +363,24 @@
 
   // ---- drawing ----
 
+  // Squares sharing a "group" (the problem they solve) sit together, in the order the groups first appear.
+  function groups(list) {
+    var out = [], byTitle = {};
+    list.forEach(function (p) {
+      var t = p.group || "";
+      if (!byTitle.hasOwnProperty(t)) { byTitle[t] = { title: t, items: [] }; out.push(byTitle[t]); }
+      byTitle[t].items.push(p);
+    });
+    return out;
+  }
+
   function render() {
     if (grid) {
       grid.innerHTML = projects.length
-        ? projects.map(card).join("")
+        ? groups(projects).map(function (g) {
+            return '<section class="group">' + (g.title ? '<h3 class="group-title">' + esc(g.title) + "</h3>" : "") +
+              '<div class="grid">' + g.items.map(card).join("") + "</div></section>";
+          }).join("")
         : '<p class="loading">Projects are on their way.</p>';
     }
     if (detail) {
