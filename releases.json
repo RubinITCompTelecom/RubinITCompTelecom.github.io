@@ -1,23 +1,23 @@
 {
-  "checkedAt": "2026-12-15T10:07:32Z",
+  "checkedAt": "2026-12-15T11:48:07Z",
   "projects": {
     "screenconnect-cleanup": {
-      "tag": "v1.8.13-beta.9",
-      "name": "v1.8.13-beta.9 - Latest Beta - detection upgrades and non-English restore-point throttle fix",
-      "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/tag/v1.8.13-beta.9",
-      "published": "2026-12-14T10:00:06Z",
+      "tag": "v1.8.14-alpha.2",
+      "name": "v1.8.14-alpha.2 - Latest Alpha - updates keep staged tools",
+      "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/tag/v1.8.14-alpha.2",
+      "published": "2026-12-15T11:11:15Z",
       "prerelease": false,
-      "body_html": "<p>Includes the 3-phase ScreenConnect detection upgrades and fixes preflight System Restore throttle recognition on German and other non-English Windows machines when run more than once within 24 hours.</p>",
+      "body_html": "<p><strong>Latest (alpha) - 1.8.14-alpha.2.</strong> Built from the <code>alpha</code> branch. The GUI's Get latest version button and <code>install-latest.ps1</code> offer this release.</p>\n<p><strong>Want the previous beta instead?</strong> <a href=\"https://github.com/pupontech/SC-VirusCleaner/releases/tag/v1.8.13-beta.12\">v1.8.13-beta.12</a> is still available for download.</p>\n<h2>New in alpha.2: updates keep the staged tools</h2>\n<p>Get latest version keeps what Stage tools already downloaded (Sysinternals pack, KVRT, ESET), so nothing is downloaded again and an Offline run right after an update still has its tools.</p>\n<ul>\n<li>The update copies them from the copy it runs from. When the new copy finds a tool missing, it first takes it from an older version installed next to it under <code>Desktop\\SC-VirusCleaner</code>.</li>\n<li>Only plain local files whose size, SHA-256 and vendor signature (Microsoft, Kaspersky, ESET) check out are copied; anything else is downloaded as before. A valid tool in the new copy is never replaced.</li>\n<li>Updating from alpha.1 or older: the carry-over happens when the old copy sits under <code>Desktop\\SC-VirusCleaner</code>; a copy unpacked elsewhere stages once more.</li>\n</ul>\n<h2>Since v1.8.13-beta.12 (alpha.1)</h2>\n<p>Live testing on a real ScreenConnect client has not been done yet. Removal is unchanged from beta.12: these changes only add review findings and never widen what gets removed.</p>\n<p><strong>Detection (review only)</strong></p>\n<ul>\n<li>Reads config files from both the Program Files folder and the <code>%ProgramData%\\ScreenConnect Client (&lt;id&gt;)</code> folder for the same ID. Before, the ProgramData <code>user.config</code> was skipped when Program Files was found first.</li>\n<li>Reports hidden uninstall entries and leftover Windows Installer registrations.</li>\n<li>Shows signer details and flags signature and relay anomalies. A signature hash mismatch now gets its own warning in the GUI, separate from campaign matches.</li>\n<li>Reads the relay host, port, session type and a key fingerprint from matched installer files, within byte and time limits.</li>\n<li>Reports leftover SafeBoot keys and per-user ClickOnce registrations without removing them.</li>\n<li>Local-only process lineage: running child processes of ScreenConnect, with unconfirmed ClickOnce processes listed separately.</li>\n<li>Local session-file and event review against synthetic fixtures; automatic session-folder scanning and event parsing stay off until verified on a real client.</li>\n<li>Campaign indicators merge by name; older single-campaign files still work.</li>\n<li>A folder or registry root that hits its limit no longer hides results from later ones.</li>\n</ul>\n<p><strong>Privacy in shared reports (ConnectWise package and MicroBin paste)</strong></p>\n<ul>\n<li>Download-URL parameters can hold private tokens. Shared reports now carry only relay identities read from the installer file itself; URL-derived ones stay in the local report. Ambiguous URLs (repeated keys, encoded keys, keys with no value) are rejected outright.</li>\n<li>Process lineage, session files and session users never leave the PC.</li>\n</ul>\n<p><strong>GUI</strong></p>\n<ul>\n<li>Get latest version only offers a release that is actually newer than the running copy.</li>\n<li>The version shown and logged is read from the packaged VERSION file.</li>\n</ul>\n<h2>Tests</h2>\n<p>Windows PowerShell 5.1: 20 detector, report, privacy and safety suites pass; ZIP verifier passes (86 entries, exact manifest, source <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/RubinITCompTelecom/SC-VirusCleaner/commit/4c31d86a453ecf716da1cafa9be535fef940a057/hovercard\" href=\"https://github.com/RubinITCompTelecom/SC-VirusCleaner/commit/4c31d86a453ecf716da1cafa9be535fef940a057\"><tt>4c31d86</tt></a>); 25 staged-tools carry checks pass. Removal script, targets.json and the shared installer-discovery block are byte-identical to beta.12's.</p>",
       "assets": [
         {
-          "name": "SC-VirusCleaner-v1.8.13-beta.9.zip",
-          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.13-beta.9/SC-VirusCleaner-v1.8.13-beta.9.zip",
-          "size": 724622
+          "name": "SC-VirusCleaner-v1.8.14-alpha.2.zip",
+          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.14-alpha.2/SC-VirusCleaner-v1.8.14-alpha.2.zip",
+          "size": 943991
         },
         {
-          "name": "SC-VirusCleaner-v1.8.13-beta.9.zip.sha256",
-          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.13-beta.9/SC-VirusCleaner-v1.8.13-beta.9.zip.sha256",
-          "size": 101
+          "name": "SC-VirusCleaner-v1.8.14-alpha.2.zip.sha256",
+          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.14-alpha.2/SC-VirusCleaner-v1.8.14-alpha.2.zip.sha256",
+          "size": 102
         }
       ]
     },
