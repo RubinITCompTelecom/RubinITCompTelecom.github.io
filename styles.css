@@ -256,3 +256,12 @@ a { color: inherit; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ver-pre { color: var(--orange); } }
 .rel-pre-block { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--chip-bg); }
 .rel-files .pill-ghost { padding: 9px 22px !important; }
+
+/* Home page: squares grouped by the problem they solve */
+.group + .group { margin-top: 40px; }
+.group-title { color: var(--text); font-size: 20px; font-weight: 800; margin: 0 0 16px; }
+
+/* Project page: the technician part of a README, folded */
+.readme-more { margin-top: 28px; border-top: 1px solid var(--chip-bg); padding-top: 12px; }
+.readme-more > summary { cursor: pointer; font-weight: 700; color: var(--muted); padding: 6px 0; }
+.readme-more > summary:hover, .readme-more > summary:focus-visible { color: var(--text); }
