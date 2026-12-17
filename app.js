@@ -263,7 +263,9 @@
     var title = repoUrl
       ? '<a class="card-link" href="' + esc(pageUrl(p)) + '">' + esc(p.title) + "</a>"
       : esc(p.title);
-    var head = iconSvg(p) + "<h3>" + title + "</h3>" +
+    var head = iconSvg(p) +
+      '<span class="problem">' + esc(p.group || "") + "</span>" +
+      "<h3>" + title + "</h3>" +
       "<p>" + esc(p.blurb) + "</p>" +
       '<div class="chips">' + chips + "</div>";
 
@@ -363,24 +365,10 @@
 
   // ---- drawing ----
 
-  // Squares sharing a "group" (the problem they solve) sit together, in the order the groups first appear.
-  function groups(list) {
-    var out = [], byTitle = {};
-    list.forEach(function (p) {
-      var t = p.group || "";
-      if (!byTitle.hasOwnProperty(t)) { byTitle[t] = { title: t, items: [] }; out.push(byTitle[t]); }
-      byTitle[t].items.push(p);
-    });
-    return out;
-  }
-
   function render() {
     if (grid) {
       grid.innerHTML = projects.length
-        ? groups(projects).map(function (g) {
-            return '<section class="group">' + (g.title ? '<h3 class="group-title">' + esc(g.title) + "</h3>" : "") +
-              '<div class="grid">' + g.items.map(card).join("") + "</div></section>";
-          }).join("")
+        ? '<div class="grid">' + projects.map(card).join("") + "</div>"
         : '<p class="loading">Projects are on their way.</p>';
     }
     if (detail) {

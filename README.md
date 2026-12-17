@@ -19,8 +19,8 @@ The grid is drawn from `projects.json`. To add a square, add one entry:
 }
 ```
 
-Add `"group": "A short problem heading"` to put squares under a heading on the home page (squares with the
-same group sit together, groups in the order they first appear). Write `blurb` in plain words for someone who
+Use `group` for the short problem label above each project title. Cards appear in file order.
+Write `blurb` in plain words for someone who
 is not technical: what the tool does for them, the same as the first sentence of its README.
 
 On a project page the README is shown as is, except that a `## For technicians` heading and everything after it
