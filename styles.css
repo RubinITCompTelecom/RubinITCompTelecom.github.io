@@ -96,10 +96,12 @@ a { color: inherit; }
 .section-title { color: var(--navy); font-size: 30px; font-weight: 800; margin: 0 0 28px; }
 :root[data-theme="dark"] .section-title { color: #fff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .section-title { color: #fff; } }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; }
+.projects .wrap { max-width: 1360px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
 .card {
   background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
-  padding: 26px 24px 24px; display: flex; flex-direction: column; aspect-ratio: 1 / 1;
+  padding: 22px 18px; display: flex; flex-direction: column; min-width: 0;
+  overflow-wrap: anywhere;
   transition: transform .18s ease, box-shadow .18s ease; border-top: 5px solid var(--orange);
 }
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
@@ -109,8 +111,9 @@ a { color: inherit; }
 }
 .icon svg { width: 28px; height: 28px; }
 .card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 800; line-height: 1.25; }
-.card p { margin: 0 0 14px; color: var(--muted); font-size: 15px;
-  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.problem { font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.card .chips { margin-top: auto; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
 .chip { background: var(--chip-bg); color: var(--chip-text); font-size: 12px; font-weight: 700; border-radius: var(--pill); padding: 3px 10px; }
 .card .pill { margin-top: auto; align-self: flex-start; padding: 9px 20px; font-size: 15px; }
@@ -125,9 +128,14 @@ a { color: inherit; }
 .footer-links a:hover { color: var(--orange); }
 .copyright { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.15); font-size: 14px; opacity: .8; }
 
+@media (min-width: 1024px) and (max-width: 1179px) {
+  .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .card { padding: 18px 12px; }
+  .card h3 { font-size: 18px; }
+  .chip { padding-inline: 7px; }
+}
 @media (max-width: 600px) {
   .grid { grid-template-columns: 1fr; }
-  .card { aspect-ratio: auto; min-height: 280px; }
   .header-row { justify-content: center; }
   .nav { justify-content: center; gap: 16px; }
   .hero { padding: 44px 0 52px; }
@@ -154,8 +162,7 @@ a { color: inherit; }
 /* Release squares: click opens the latest release and notes */
 .card-open { cursor: pointer; }
 .card-open:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-.card p { -webkit-line-clamp: 3; }
-.card-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.card-foot { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .card-foot .pill { margin-top: 0; }
 .ver { font-size: 13px; font-weight: 800; color: var(--muted); overflow-wrap: anywhere; }
 .ver-none { font-weight: 600; font-style: italic; }
@@ -185,14 +192,11 @@ a { color: inherit; }
 .rel-links { margin: 20px 0 0; display: flex; gap: 18px; flex-wrap: wrap; }
 .rel-checked { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
 
-/* Aligned squares (2026-11-24): every card in a row is the same height, and the title, description,
-   tags and the version/Download row line up across cards (titles get two lines, descriptions three). */
-.grid { align-items: stretch; }
-.card { aspect-ratio: auto; min-height: 320px; height: 100%; }
-.card h3 { min-height: calc(2 * 1.25em); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.card p { min-height: calc(3 * 1.55em); }
-.card .chips { min-height: 26px; }
-@media (max-width: 600px) { .card h3, .card p { min-height: 0; } }
+/* Share row heights so descriptions and actions align without clipping text. */
+@supports (grid-template-rows: subgrid) {
+  .card { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+  .card > .pill { justify-self: start; }
+}
 
 .pill-ghost { background: transparent; color: var(--navy); border: 2px solid var(--navy); padding: 7px 18px !important; }
 .pill-ghost:hover { background: var(--navy); color: #fff; }
@@ -256,10 +260,6 @@ a { color: inherit; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ver-pre { color: var(--orange); } }
 .rel-pre-block { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--chip-bg); }
 .rel-files .pill-ghost { padding: 9px 22px !important; }
-
-/* Home page: squares grouped by the problem they solve */
-.group + .group { margin-top: 40px; }
-.group-title { color: var(--text); font-size: 20px; font-weight: 800; margin: 0 0 16px; }
 
 /* Project page: the technician part of a README, folded */
 .readme-more { margin-top: 28px; border-top: 1px solid var(--chip-bg); padding-top: 12px; }
