@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2026-12-21T16:53:04Z",
+  "checkedAt": "2026-12-21T23:33:28Z",
   "projects": {
     "screenconnect-cleanup": {
-      "tag": "v1.8.14-alpha.2",
-      "name": "v1.8.14-alpha.2 - Latest Alpha - updates keep staged tools",
-      "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/tag/v1.8.14-alpha.2",
-      "published": "2026-12-15T11:11:15Z",
+      "tag": "v1.8.14-alpha.4",
+      "name": "v1.8.14-alpha.4 - Latest Alpha - disguised ManageEngine removal and fewer startup false positives",
+      "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/tag/v1.8.14-alpha.4",
+      "published": "2026-12-21T19:55:36Z",
       "prerelease": false,
-      "body_html": "<p><strong>Latest (alpha) - 1.8.14-alpha.2.</strong> Built from the <code>alpha</code> branch. The GUI's Get latest version button and <code>install-latest.ps1</code> offer this release.</p>\n<p><strong>Want the previous beta instead?</strong> <a href=\"https://github.com/pupontech/SC-VirusCleaner/releases/tag/v1.8.13-beta.12\">v1.8.13-beta.12</a> is still available for download.</p>\n<h2>New in alpha.2: updates keep the staged tools</h2>\n<p>Get latest version keeps what Stage tools already downloaded (Sysinternals pack, KVRT, ESET), so nothing is downloaded again and an Offline run right after an update still has its tools.</p>\n<ul>\n<li>The update copies them from the copy it runs from. When the new copy finds a tool missing, it first takes it from an older version installed next to it under <code>Desktop\\SC-VirusCleaner</code>.</li>\n<li>Only plain local files whose size, SHA-256 and vendor signature (Microsoft, Kaspersky, ESET) check out are copied; anything else is downloaded as before. A valid tool in the new copy is never replaced.</li>\n<li>Updating from alpha.1 or older: the carry-over happens when the old copy sits under <code>Desktop\\SC-VirusCleaner</code>; a copy unpacked elsewhere stages once more.</li>\n</ul>\n<h2>Since v1.8.13-beta.12 (alpha.1)</h2>\n<p>Live testing on a real ScreenConnect client has not been done yet. Removal is unchanged from beta.12: these changes only add review findings and never widen what gets removed.</p>\n<p><strong>Detection (review only)</strong></p>\n<ul>\n<li>Reads config files from both the Program Files folder and the <code>%ProgramData%\\ScreenConnect Client (&lt;id&gt;)</code> folder for the same ID. Before, the ProgramData <code>user.config</code> was skipped when Program Files was found first.</li>\n<li>Reports hidden uninstall entries and leftover Windows Installer registrations.</li>\n<li>Shows signer details and flags signature and relay anomalies. A signature hash mismatch now gets its own warning in the GUI, separate from campaign matches.</li>\n<li>Reads the relay host, port, session type and a key fingerprint from matched installer files, within byte and time limits.</li>\n<li>Reports leftover SafeBoot keys and per-user ClickOnce registrations without removing them.</li>\n<li>Local-only process lineage: running child processes of ScreenConnect, with unconfirmed ClickOnce processes listed separately.</li>\n<li>Local session-file and event review against synthetic fixtures; automatic session-folder scanning and event parsing stay off until verified on a real client.</li>\n<li>Campaign indicators merge by name; older single-campaign files still work.</li>\n<li>A folder or registry root that hits its limit no longer hides results from later ones.</li>\n</ul>\n<p><strong>Privacy in shared reports (ConnectWise package and MicroBin paste)</strong></p>\n<ul>\n<li>Download-URL parameters can hold private tokens. Shared reports now carry only relay identities read from the installer file itself; URL-derived ones stay in the local report. Ambiguous URLs (repeated keys, encoded keys, keys with no value) are rejected outright.</li>\n<li>Process lineage, session files and session users never leave the PC.</li>\n</ul>\n<p><strong>GUI</strong></p>\n<ul>\n<li>Get latest version only offers a release that is actually newer than the running copy.</li>\n<li>The version shown and logged is read from the packaged VERSION file.</li>\n</ul>\n<h2>Tests</h2>\n<p>Windows PowerShell 5.1: 20 detector, report, privacy and safety suites pass; ZIP verifier passes (86 entries, exact manifest, source <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/RubinITCompTelecom/SC-VirusCleaner/commit/4c31d86a453ecf716da1cafa9be535fef940a057/hovercard\" href=\"https://github.com/RubinITCompTelecom/SC-VirusCleaner/commit/4c31d86a453ecf716da1cafa9be535fef940a057\"><tt>4c31d86</tt></a>); 25 staged-tools carry checks pass. Removal script, targets.json and the shared installer-discovery block are byte-identical to beta.12's.</p>",
+      "body_html": "<p><strong>SC-VirusCleaner 1.8.14-alpha.4</strong> is the latest alpha for the in-app updater. Download <code>SC-VirusCleaner-v1.8.14-alpha.4.zip</code> and extract it before running <code>START-HERE-GUI.bat</code>.</p>\n<h2>Changes since alpha.2</h2>\n<ul>\n<li>The scan now detects disguised ManageEngine Endpoint Central agents, including agents posing as Microsoft software. Review the service, installation folder and server before confirming removal.</li>\n<li>A ManageEngine agent marked <strong>FOUND</strong> is selected for removal by default. Untick it to keep it. Agents marked <strong>CHECK</strong> stay available for review only. A shared publisher or installer folder alone cannot select another product for uninstall.</li>\n<li>The removal step rechecks the target, attempts the MSI uninstall and handles remaining services, drivers, startup entries and files. Check the report for failures or a required restart.</li>\n<li>The startup review leaves ordinary signed apps such as OneDrive, Teams and Zoom alone when they meet the path and command checks. You can still inspect those entries in the report.</li>\n<li>The review offers quarantine for eligible leftover ScreenConnect ClickOnce and AnyDesk folders. Unreadable KVRT reports are flagged for manual review.</li>\n</ul>\n<h2>Testing and limitations</h2>\n<p>This is an alpha build. ManageEngine removal was tested with simulated system changes and a dry run. A live uninstall on a PC with the agent remains unverified. Removing an agent does not establish that a previously compromised PC is safe.</p>\n<p>The focused removal, detection, persistence and quarantine tests passed, along with 111 GUI checks. Two existing Windows test failures remain in the persistence timing check and the sc-cleanup WhatIf exit code check.</p>\n<p>The package verifier checked all 86 archive entries against the manifest and source commit <code>476cb2c</code>. The attached SHA-256 file covers the ZIP.</p>",
       "assets": [
         {
-          "name": "SC-VirusCleaner-v1.8.14-alpha.2.zip",
-          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.14-alpha.2/SC-VirusCleaner-v1.8.14-alpha.2.zip",
-          "size": 943991
+          "name": "SC-VirusCleaner-v1.8.14-alpha.4.zip",
+          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.14-alpha.4/SC-VirusCleaner-v1.8.14-alpha.4.zip",
+          "size": 971651
         },
         {
-          "name": "SC-VirusCleaner-v1.8.14-alpha.2.zip.sha256",
-          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.14-alpha.2/SC-VirusCleaner-v1.8.14-alpha.2.zip.sha256",
+          "name": "SC-VirusCleaner-v1.8.14-alpha.4.zip.sha256",
+          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.14-alpha.4/SC-VirusCleaner-v1.8.14-alpha.4.zip.sha256",
           "size": 102
         }
       ]
@@ -62,21 +62,21 @@
       ]
     },
     "remote-access-tool-blocker": {
-      "tag": "v2026.12.10.5",
-      "name": "v2026.12.10.5 - Old, revoked and unsigned ScreenConnect copies blocked",
-      "url": "https://github.com/RubinITCompTelecom/remote-access-tool-blocker/releases/tag/v2026.12.10.5",
-      "published": "2026-12-13T09:19:56Z",
+      "tag": "v2026.12.21.1",
+      "name": "v2026.12.21.1 - LOLRMM catalogue update (automatic)",
+      "url": "https://github.com/RubinITCompTelecom/remote-access-tool-blocker/releases/tag/v2026.12.21.1",
+      "published": "2026-12-21T19:22:17Z",
       "prerelease": false,
-      "body_html": "<p><strong>Old, revoked and unsigned ScreenConnect copies are blocked too.</strong></p>\n<ul>\n<li><strong>Expired or revoked certificates.</strong> Microsoft's AllowAll template, which the policy is built on, has <code>Enabled:Revoked Expired As Unsigned</code> switched on. With it, Windows treats a file signed with an expired or revoked certificate as unsigned, so the deny rule never matched it and the file ran. Old ScreenConnect builds signed with ConnectWise's revoked certificate are a common scam tool. Every policy now has that setting removed. The policy has no allow rules, so this can only block more of the listed vendors' files.</li>\n<li><strong>Unsigned, altered or renamed ScreenConnect.</strong> ScreenConnect is also blocked by the name stored inside the file (<code>OriginalFileName</code>), so renaming it on disk does not help, and an unsigned or altered copy is still caught. This covers the 3 client programs and the 5 .NET files the client service loads, and it is on in all 32 variants.</li>\n<li>The other 140 rules are unchanged (same LOLRMM catalogue). A new CI test checks every policy for both changes.</li>\n</ul>\n<p><strong>Not yet tested on a real PC</strong> against a revoked-certificate build or an unsigned renamed copy. Install <strong>Test mode</strong> first and look for event 3076 in Event Viewer (Microsoft &gt; Windows &gt; CodeIntegrity &gt; Operational), then <strong>Block</strong> and look for 3077.</p>\n<p>Download <code>remote-tools-block-windows-2026.12.10.5.zip</code>, check it against the <code>.sha256</code> file, extract it and run <code>START-HERE.bat</code>.</p>",
+      "body_html": "<p><strong>Automatic LOLRMM update.</strong> Download <code>remote-tools-block-windows-2026.12.21.1.zip</code>, extract it, double-click <code>START-HERE.bat</code>.</p>\n<p>Built, checked by CI, merged (#17) and released by the lolrmm-watch workflow. <strong>Not tested on a PC before release: use Test mode first.</strong></p>\n<h2>LOLRMM catalogue update</h2>\n<p>Catalogue: 358 tools, SHA256 <code>0754D6A189FD3F5F4F4873E248E49973EC1BE8BB26062D9F60AB817E6BBEB33D</code> (was <code>499E61523E25C2F141A435F5E2D7F66333FE0ADC143651522F9EC15579DC59EA</code>)</p>\n<h3>Tools</h3>\n<p>No tools added or removed.</p>\n<h3>App Control policy</h3>\n<p><strong>Deny rules changed - policy/ rebuilt.</strong> Before merging: test-install on a PC (Audit first), bump VERSION and add a CHANGELOG entry.</p>\n<p><strong>Rules added</strong> (1)</p>\n<ul>\n<li><code>main publisher: Connectwise, LLC - Connectwise Automate (LabTech); ConnectWise Control; LabTech RMM (Now ConnectWise Automate); ScreenConnect</code></li>\n</ul>\n<p><strong>Rules removed</strong> (1)</p>\n<ul>\n<li><code>main publisher: Connectwise, LLC - Connectwise Automate (LabTech); ConnectWise Control; LabTech RMM (Now ConnectWise Automate); ScreenConnect</code></li>\n</ul>\n<h3>Vendors that need a decision</h3>\n<p>None.</p>\n<p><em>Opened by the lolrmm-watch workflow. Merging this PR accepts the new baseline.</em></p>",
       "assets": [
         {
-          "name": "remote-tools-block-windows-2026.12.10.5.zip",
-          "url": "https://github.com/RubinITCompTelecom/remote-access-tool-blocker/releases/download/v2026.12.10.5/remote-tools-block-windows-2026.12.10.5.zip",
-          "size": 570336
+          "name": "remote-tools-block-windows-2026.12.21.1.zip",
+          "url": "https://github.com/RubinITCompTelecom/remote-access-tool-blocker/releases/download/v2026.12.21.1/remote-tools-block-windows-2026.12.21.1.zip",
+          "size": 568153
         },
         {
-          "name": "remote-tools-block-windows-2026.12.10.5.zip.sha256",
-          "url": "https://github.com/RubinITCompTelecom/remote-access-tool-blocker/releases/download/v2026.12.10.5/remote-tools-block-windows-2026.12.10.5.zip.sha256",
+          "name": "remote-tools-block-windows-2026.12.21.1.zip.sha256",
+          "url": "https://github.com/RubinITCompTelecom/remote-access-tool-blocker/releases/download/v2026.12.21.1/remote-tools-block-windows-2026.12.21.1.zip.sha256",
           "size": 110
         }
       ]
