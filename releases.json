@@ -1,23 +1,23 @@
 {
-  "checkedAt": "2026-12-28T16:47:02Z",
+  "checkedAt": "2026-12-29T01:04:44Z",
   "projects": {
     "screenconnect-cleanup": {
-      "tag": "v1.8.14-alpha.4",
-      "name": "v1.8.14-alpha.4 - Latest Alpha - disguised ManageEngine removal and fewer startup false positives",
-      "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/tag/v1.8.14-alpha.4",
-      "published": "2026-12-21T19:55:36Z",
+      "tag": "v1.8.14-alpha.10",
+      "name": "v1.8.14-alpha.10 - Latest Alpha - console stays behind the window",
+      "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/tag/v1.8.14-alpha.10",
+      "published": "2026-12-28T22:55:42Z",
       "prerelease": false,
-      "body_html": "<p><strong>SC-VirusCleaner 1.8.14-alpha.4</strong> is the latest alpha for the in-app updater. Download <code>SC-VirusCleaner-v1.8.14-alpha.4.zip</code> and extract it before running <code>START-HERE-GUI.bat</code>.</p>\n<h2>Changes since alpha.2</h2>\n<ul>\n<li>The scan now detects disguised ManageEngine Endpoint Central agents, including agents posing as Microsoft software. Review the service, installation folder and server before confirming removal.</li>\n<li>A ManageEngine agent marked <strong>FOUND</strong> is selected for removal by default. Untick it to keep it. Agents marked <strong>CHECK</strong> stay available for review only. A shared publisher or installer folder alone cannot select another product for uninstall.</li>\n<li>The removal step rechecks the target, attempts the MSI uninstall and handles remaining services, drivers, startup entries and files. Check the report for failures or a required restart.</li>\n<li>The startup review leaves ordinary signed apps such as OneDrive, Teams and Zoom alone when they meet the path and command checks. You can still inspect those entries in the report.</li>\n<li>The review offers quarantine for eligible leftover ScreenConnect ClickOnce and AnyDesk folders. Unreadable KVRT reports are flagged for manual review.</li>\n</ul>\n<h2>Testing and limitations</h2>\n<p>This is an alpha build. ManageEngine removal was tested with simulated system changes and a dry run. A live uninstall on a PC with the agent remains unverified. Removing an agent does not establish that a previously compromised PC is safe.</p>\n<p>The focused removal, detection, persistence and quarantine tests passed, along with 111 GUI checks. Two existing Windows test failures remain in the persistence timing check and the sc-cleanup WhatIf exit code check.</p>\n<p>The package verifier checked all 86 archive entries against the manifest and source commit <code>476cb2c</code>. The attached SHA-256 file covers the ZIP.</p>",
+      "body_html": "<p><strong>SC-VirusCleaner 1.8.14-alpha.10</strong> is the latest alpha for the in-app updater. Download <code>SC-VirusCleaner-v1.8.14-alpha.10.zip</code> and extract it before running <code>START-HERE-GUI.bat</code>.</p>\n<h2>Changes since alpha.9</h2>\n<ul>\n<li>The black console window no longer covers the tool. It goes behind the main window when the tool starts and when the instructions are closed. It stays open, as before.</li>\n</ul>\n<p>Detection and removal are unchanged.</p>\n<h2>Testing and limitations</h2>\n<p>This is an alpha build. The console covering the tool was reproduced and then tested with the fix, in a window not running as administrator. Other than that only basic checks were run: the window self-test, the script parse check and the package verifier. The full GUI tests last passed on alpha.7.</p>\n<p>The package verifier checked the archive entries against the manifest and source commit <code>71a54b0</code>. The attached SHA-256 file covers the ZIP.</p>",
       "assets": [
         {
-          "name": "SC-VirusCleaner-v1.8.14-alpha.4.zip",
-          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.14-alpha.4/SC-VirusCleaner-v1.8.14-alpha.4.zip",
-          "size": 971651
+          "name": "SC-VirusCleaner-v1.8.14-alpha.10.zip",
+          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.14-alpha.10/SC-VirusCleaner-v1.8.14-alpha.10.zip",
+          "size": 800488
         },
         {
-          "name": "SC-VirusCleaner-v1.8.14-alpha.4.zip.sha256",
-          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.14-alpha.4/SC-VirusCleaner-v1.8.14-alpha.4.zip.sha256",
-          "size": 102
+          "name": "SC-VirusCleaner-v1.8.14-alpha.10.zip.sha256",
+          "url": "https://github.com/RubinITCompTelecom/SC-VirusCleaner/releases/download/v1.8.14-alpha.10/SC-VirusCleaner-v1.8.14-alpha.10.zip.sha256",
+          "size": 103
         }
       ]
     },
